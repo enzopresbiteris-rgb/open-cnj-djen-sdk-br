@@ -1,0 +1,61 @@
+"""Espelho Python (stdlib) de open-cnj-djen-sdk-br com paridade JSON."""
+
+from .cnj import (
+    ORGAOS_AUXILIARES_CNJ,
+    SEGMENTOS_CNJ,
+    TRIBUNAIS_BRASIL,
+    buscar_tribunal_por_sigla,
+    calcular_digito_verificador_cnj,
+    listar_tribunais_brasil,
+    rotear_cnj,
+    validar_cnj_res65,
+)
+from .datajud import (
+    CATEGORIAS_DATAJUD,
+    TPU_VERSAO_REFERENCIA,
+    analisar_processo_datajud,
+    classificar_movimentacao_datajud,
+    normalizar_citacoes_legais,
+)
+from .djen import (
+    DJEN_COMUNICACAO_PATH,
+    DJEN_PUBLIC_ENDPOINT,
+    DJEN_PUBLIC_ORIGIN,
+    MAX_DJEN_RESPONSE_BYTES,
+    DjenCircuitOpenError,
+    DjenPublicClient,
+    DjenReadOnlyViolationError,
+    DjenRetryBudgetExceededError,
+    construir_url_consulta_djen_oab,
+    limpar_html_linear,
+    parsear_e_deduplicar_comunicacoes_djen,
+    validar_requisicao_somente_leitura_djen,
+)
+
+__all__ = [
+    "CATEGORIAS_DATAJUD",
+    "DJEN_COMUNICACAO_PATH",
+    "DJEN_PUBLIC_ENDPOINT",
+    "DJEN_PUBLIC_ORIGIN",
+    "MAX_DJEN_RESPONSE_BYTES",
+    "ORGAOS_AUXILIARES_CNJ",
+    "SEGMENTOS_CNJ",
+    "TPU_VERSAO_REFERENCIA",
+    "TRIBUNAIS_BRASIL",
+    "DjenCircuitOpenError",
+    "DjenPublicClient",
+    "DjenReadOnlyViolationError",
+    "DjenRetryBudgetExceededError",
+    "analisar_processo_datajud",
+    "buscar_tribunal_por_sigla",
+    "calcular_digito_verificador_cnj",
+    "classificar_movimentacao_datajud",
+    "construir_url_consulta_djen_oab",
+    "limpar_html_linear",
+    "listar_tribunais_brasil",
+    "normalizar_citacoes_legais",
+    "parsear_e_deduplicar_comunicacoes_djen",
+    "rotear_cnj",
+    "validar_cnj_res65",
+    "validar_requisicao_somente_leitura_djen",
+]

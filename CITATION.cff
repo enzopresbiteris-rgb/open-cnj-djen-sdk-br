@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Se voce usar este software em pesquisa ou automacao juridica, cite-o com os metadados abaixo."
+type: software
+title: "open-cnj-djen-sdk-br"
+version: "1.0.0"
+date-released: "2026-12-12"
+license: MIT
+authors:
+  - given-names: Enzo
+    family-names: Bakker de Presbiteris
+    email: "enzopresbiteris@adv.oabsp.org.br"
+    website: "https://enzo-presbiteris.web.app"
+repository-code: "https://github.com/enzopresbiteris-rgb/open-cnj-djen-sdk-br"
+abstract: "SDK deterministico em Node.js e Python para validacao e roteamento CNJ Res. 65 (91 tribunais CNJ e STF), cliente publico somente leitura do DJEN com backoff e circuit breaker, e classificador DataJud com normalizador anti-alucinacao de citacoes legais."
+keywords:
+  - CNJ
+  - DJEN
+  - DataJud
+  - LegalOps
+  - LegalTech
+  - direito brasileiro

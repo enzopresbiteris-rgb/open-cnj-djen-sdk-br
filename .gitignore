@@ -1,0 +1,12 @@
+node_modules/
+coverage/
+*.tgz
+*.log
+.env
+.env.*
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.cursor/
+.agents/

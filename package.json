@@ -1,0 +1,62 @@
+{
+  "name": "open-cnj-djen-sdk-br",
+  "version": "1.0.0",
+  "description": "SDK deterministico em Node.js e Python para CNJ Res. 65 (91 tribunais CNJ + STF), cliente publico DJEN somente leitura e parser/classificador DataJud com normalizador anti-alucinacao.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Enzo Bakker de Presbiteris",
+    "email": "enzopresbiteris@adv.oabsp.org.br",
+    "url": "https://enzo-presbiteris.web.app"
+  },
+  "homepage": "https://github.com/enzopresbiteris-rgb/open-cnj-djen-sdk-br#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/enzopresbiteris-rgb/open-cnj-djen-sdk-br.git"
+  },
+  "bugs": {
+    "url": "https://github.com/enzopresbiteris-rgb/open-cnj-djen-sdk-br/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "open-cnj-djen-sdk-br": "./bin/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./cnj": "./src/cnj.mjs",
+    "./djen": "./src/djen.mjs",
+    "./datajud": "./src/datajud.mjs"
+  },
+  "files": [
+    "bin/cli.mjs",
+    "docs/BENCHMARKS.md",
+    "src/index.mjs",
+    "src/cnj.mjs",
+    "src/djen.mjs",
+    "src/datajud.mjs",
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "README.en.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "bench": "node scripts/bench.mjs",
+    "hygiene": "node scripts/hygiene.mjs"
+  },
+  "keywords": [
+    "cnj",
+    "djen",
+    "datajud",
+    "pje",
+    "legaltech",
+    "legalops",
+    "direito-brasileiro",
+    "sdk"
+  ]
+}

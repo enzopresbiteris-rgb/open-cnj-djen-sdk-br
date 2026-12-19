@@ -68,6 +68,17 @@ test('CLI rejeita opcoes desconhecidas, ano com sufixo invalido e nao vaza conte
   const rMissing = runCli(['djen-parse', '--input', missingPath]);
   assert.equal(rMissing.status, 2);
   assert.equal(rMissing.stderr.includes('arquivo-inexistente-xyz.json'), false);
+
+  const badUtf8Path = join(dir, 'utf8-invalido.txt');
+  writeFileSync(badUtf8Path, Buffer.from([0xff, 0xfe, 0xfa]));
+  const rBadUtf8 = runCli(['citacoes', '--input', badUtf8Path]);
+  assert.equal(rBadUtf8.status, 2);
+
+  const bigPath = join(dir, 'grande.json');
+  writeFileSync(bigPath, Buffer.alloc(8 * 1024 * 1024 + 64, 0x20));
+  const rBig = runCli(['djen-parse', '--input', bigPath]);
+  assert.equal(rBig.status, 2);
+  assert.match(rBig.stderr, /8 MiB/);
 });
 
 test('CLI cnj, tribunais, djen-url e citacoes retornam JSON valido', () => {

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs';
+import { closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import {
   analisarProcessoDatajud,
   construirUrlConsultaDjenOab,
@@ -80,11 +80,40 @@ function parseFlags(command, args) {
   return { flags, helpRequested };
 }
 
+const MAX_CLI_INPUT_BYTES = 8 * 1024 * 1024;
+const UTF8_DECODER = new TextDecoder('utf-8', { fatal: true });
+
 function readUtf8Safe(inputPath) {
+  let fd = null;
   try {
-    return readFileSync(inputPath, 'utf8').replace(/^\uFEFF/, '');
-  } catch {
+    fd = openSync(inputPath, 'r');
+    const st = fstatSync(fd);
+    if (!st.isFile()) {
+      throw new CliValidationError('Entrada informada nao e um arquivo regular.');
+    }
+    if (st.size > MAX_CLI_INPUT_BYTES) {
+      throw new CliValidationError('Arquivo de entrada excede o limite maximo de 8 MiB.');
+    }
+    const chunks = [];
+    let total = 0;
+    const chunkBuf = Buffer.allocUnsafe(65536);
+    while (true) {
+      const n = readSync(fd, chunkBuf, 0, chunkBuf.length, null);
+      if (n === 0) break;
+      total += n;
+      if (total > MAX_CLI_INPUT_BYTES) {
+        throw new CliValidationError('Arquivo de entrada excede o limite maximo de 8 MiB.');
+      }
+      chunks.push(Buffer.from(chunkBuf.subarray(0, n)));
+    }
+    return UTF8_DECODER.decode(Buffer.concat(chunks, total)).replace(/^\uFEFF/, '');
+  } catch (err) {
+    if (err instanceof CliValidationError) throw err;
     throw new CliValidationError('Falha ao ler arquivo de entrada.');
+  } finally {
+    if (fd !== null) {
+      try { closeSync(fd); } catch { /* noop */ }
+    }
   }
 }
 
